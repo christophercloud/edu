@@ -1,7 +1,7 @@
 ---
 title: "Chainguard Checks FAQ"
 date: 2026-12-14T13:24:23+00:00
-lastmod: 2026-12-14T17:12:04+00:00
+lastmod: 2026-12-15T13:31:07+00:00
 linktitle: "FAQ"
 description: "Answers to common questions about Chainguard Checks, including what a check is, why checks run in microVMs, moving from GitHub Actions, running checks before a pull request, pricing, and the beta."
 type: "article"
@@ -61,6 +61,7 @@ No. You can use either product on its own. Chainguard Checks runs on your pull r
 Chainguard Checks gives you the following controls:
 
 - Each check runs in a fresh microVM, built on Chainguard OS, with only the packages that your configuration lists.
+- A check can install FIPS packages from your organization's Private APK Repository, if your organization is entitled to them. Refer to [Environment](/chainguard/checks/configuration/#environment).
 - A check gets no long-lived credentials. A check that must authenticate to Google Cloud, AWS, Azure, or Chainguard requests a short-lived [workload identity](/chainguard/checks/identity-and-trust/). A `trust` section on your default branch can limit which pull requests get one.
 - A check can reach only the hosts it lists, and Chainguard Checks records which hosts each check connects to.
 
